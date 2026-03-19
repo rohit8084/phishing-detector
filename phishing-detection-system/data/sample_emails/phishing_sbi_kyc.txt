@@ -1,0 +1,26 @@
+Subject: URGENT: SBI Account KYC Verification Required — Final Notice
+From: alert@sbi-secure-login.xyz
+To: customer@victim.com
+Date: March 14, 2026
+
+Dear Valued Customer,
+
+URGENT NOTICE: Your State Bank of India (SBI) account has been SUSPENDED due to incomplete KYC verification.
+
+Your account will be permanently closed within 24 hours if you fail to verify your credentials immediately.
+
+Action Required: Click the link below to verify your KYC and restore account access:
+http://sbi-kyc-update.xyz/verify?token=abc123&redirect=banking
+
+You must provide:
+- Your Aadhaar number
+- PAN card details  
+- Account password and OTP
+- Net banking credentials
+
+WARNING: Failure to comply within 24 hours will result in permanent account suspension and legal action under Section 66A of IT Act.
+
+Act NOW before it's too late!
+
+State Bank of India Security Team
+Customer Care: 1800-XXX-XXXX

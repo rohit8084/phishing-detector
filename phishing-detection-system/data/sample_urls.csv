@@ -1,0 +1,26 @@
+url,label,notes
+https://www.hdfcbank.com/personal/pay/cards/credit-cards,0,Legitimate HDFC Bank
+https://www.sbi.co.in/web/personal-banking/accounts,0,Legitimate SBI
+https://www.irctc.co.in/nget/train-search,0,Legitimate IRCTC
+https://www.amazon.in/,0,Legitimate Amazon India
+https://www.paytm.com/,0,Legitimate Paytm
+https://www.incometax.gov.in/iec/foportal/,0,Legitimate Income Tax Portal
+https://www.uidai.gov.in/,0,Legitimate UIDAI Aadhaar
+https://www.phonepe.com/,0,Legitimate PhonePe
+https://www.google.com/search?q=phishing+detection,0,Safe Google search
+https://github.com/phishing-detection-system,0,Safe GitHub URL
+http://sbi-secure-login.xyz/verify?token=abc123xyz,1,Phishing - SBI impersonation
+http://hdfc-kyc-update.tk/verify,1,Phishing - HDFC KYC scam
+http://192.168.10.15/login?redirect=banking,1,Malicious - IP address URL
+http://incometax-refund-verify.top/claim?aadhaar=true,1,Phishing - IT refund scam
+http://upi-secure-confirm.ml/otp?user=victim,1,Phishing - UPI scam
+http://paytm-kyc-activation.cf/activate,1,Phishing - Paytm KYC
+http://uidai-aadhaar-update.ga/link,1,Phishing - Aadhaar update scam
+http://amazon-prize-claim.xyz/winner?prize=50000,1,Phishing - Prize scam
+http://irctc-account-verify.pw/reset,1,Phishing - IRCTC reset
+http://sbi.yono.login.secure-banking.xyz/auth,1,Phishing - SBI YONO impersonation
+http://bit.ly/3phishinglink,1,Suspicious - shortened URL
+http://hdfc-bank-secure.verify-kyc.info/update,1,Phishing - HDFC lookalike
+http://epfindia-kyc-link.ml/submit,1,Phishing - EPFO scam
+http://rbi.org.in.refund-bank.xyz/verify,1,Phishing - RBI impersonation
+http://axis.bank.security.alert.top/confirm,1,Phishing - Axis Bank alert

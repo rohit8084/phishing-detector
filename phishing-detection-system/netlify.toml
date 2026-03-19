@@ -1,0 +1,10 @@
+# Netlify configuration for PhishGuard AI website
+# Docs: https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  publish = "website"      # Deploy the website/ folder
+
+[[redirects]]
+  from = "/*"
+  to   = "/index.html"
+  status = 200

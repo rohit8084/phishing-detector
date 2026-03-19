@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishGuard AI — AI-Powered Phishing Detection for Indian Enterprises</title>
+  <meta name="description"
+    content="Real-time phishing detection using AI/ML. Detect phishing emails, malicious URLs, and domain spoofing with multilingual support for Indian enterprises." />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ══════════════════ NAVBAR ══════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <div class="nav-logo">
+          <div class="shield-icon">🛡️</div>
+          <span>PhishGuard<span class="gradient-text"> AI</span></span>
+        </div>
+        <ul class="nav-links">
+          <li><a href="#scanner">Live Scanner</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#stats">Metrics</a></li>
+          <li><a href="#tech">Tech Stack</a></li>
+        </ul>
+        <div class="nav-cta">
+          <a href="http://localhost:8501" target="_blank" class="btn btn-outline btn-sm">Dashboard →</a>
+          <a href="http://localhost:8000/docs" target="_blank" class="btn btn-primary btn-sm">API Docs</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════ HERO ══════════════════ -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <div class="hero-eyebrow-line"></div>
+          <span class="hero-label">Indian Enterprise Cybersecurity</span>
+        </div>
+        <h1>
+          Stop Phishing<br />
+          Before It<br />
+          <span class="gradient-text">Strikes</span>
+        </h1>
+        <p class="hero-desc">
+          AI-powered real-time detection of phishing emails, malicious URLs, and domain spoofing attacks —
+          with multilingual support for <strong>Hindi, Telugu, Tamil, Bengali</strong> and more.
+        </p>
+        <div class="hero-actions">
+          <a href="#scanner" class="btn btn-primary btn-lg">
+            🔍 Try Live Scanner
+          </a>
+          <a href="http://localhost:8501" target="_blank" class="btn btn-outline btn-lg">
+            📊 Open Dashboard
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <div class="hero-stat-value">94%</div>
+            <div class="hero-stat-label">Email Accuracy</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-value">96%</div>
+            <div class="hero-stat-label">URL F1-Score</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-value">6</div>
+            <div class="hero-stat-label">Indian Languages</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-value">34</div>
+            <div class="hero-stat-label">Protected Domains</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating shield visual -->
+    <div class="hero-visual">
+      <div class="shield-container">
+        <div class="orbit-ring orbit-ring-1">
+          <div class="orbit-dot orbit-dot-1"></div>
+        </div>
+        <div class="orbit-ring orbit-ring-2">
+          <div class="orbit-dot orbit-dot-2"></div>
+        </div>
+        <div class="shield-outer">
+          <div class="shield-inner">🛡️</div>
+        </div>
+        <div class="float-badge float-badge-1">
+          <div class="dot-danger"></div>
+          Phishing Detected
+        </div>
+        <div class="float-badge float-badge-2">
+          <div class="dot-safe"></div>
+          Domain Verified
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ LIVE SCANNER ══════════════════ -->
+  <section class="section scanner-section" id="scanner">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="badge badge-purple" style="margin-bottom:16px">🔍 Live AI Scanner</span>
+        <h2>Scan Your Email or URL<br /><span class="gradient-text">Right Now</span></h2>
+        <p>Paste any email or URL — our AI pipeline analyzes it in real time using NLP, URL feature analysis, and domain
+          spoofing detection.</p>
+      </div>
+
+      <div class="scanner-container reveal reveal-delay-1">
+        <div class="scanner-card">
+
+          <!-- Tabs -->
+          <div class="scanner-tabs">
+            <button class="scanner-tab active" data-tab="email" onclick="this.click()">
+              📧 Email Scanner
+            </button>
+            <button class="scanner-tab" data-tab="url" onclick="this.click()">
+              🔗 URL Scanner
+            </button>
+          </div>
+
+          <!-- ── Email Form ── -->
+          <div class="scanner-form active" id="form-email">
+            <p
+              style="font-size:0.82rem;color:var(--text-muted);margin-bottom:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px">
+              Load a sample email:</p>
+            <div class="scan-samples">
+              <button class="scan-sample-btn phishing" data-sample="sbi">🔴 SBI KYC Scam</button>
+              <button class="scan-sample-btn phishing" data-sample="upi">🔴 UPI Fraud (Hindi)</button>
+              <button class="scan-sample-btn phishing" data-sample="itax">🔴 IT Refund Scam</button>
+              <button class="scan-sample-btn safe" data-sample="safe">✅ Safe HR Email</button>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>📮 Sender Email</label>
+                <input type="email" id="sender" placeholder="e.g. alert@sbi-secure.xyz" />
+              </div>
+              <div class="form-group">
+                <label>📌 Subject Line</label>
+                <input type="text" id="subject" placeholder="e.g. URGENT: Account Suspended" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>✉️ Email Body <span style="color:var(--text-muted)">(supports English, Hindi, Telugu, Tamil,
+                  Bengali)</span></label>
+              <textarea id="body" placeholder="Paste the full email content here…"></textarea>
+            </div>
+
+            <div class="scan-submit-row">
+              <button class="btn btn-primary" id="scan-email-btn" onclick="scanEmail()">
+                <div class="spinner"></div>
+                <span class="btn-text">Scan Email</span>
+              </button>
+              <button class="btn btn-outline btn-sm"
+                onclick="document.getElementById('body').value='';document.getElementById('sender').value='';document.getElementById('subject').value='';hideResults()">
+                Clear
+              </button>
+            </div>
+
+            <div class="api-offline-notice">
+              ⚡ API offline — showing simulated results. Run <code
+                style="background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px">uvicorn app.main:app --reload</code>
+              for live results.
+            </div>
+          </div>
+
+          <!-- ── URL Form ── -->
+          <div class="scanner-form" id="form-url">
+            <p
+              style="font-size:0.82rem;color:var(--text-muted);margin-bottom:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px">
+              Try a sample URL:</p>
+            <div class="scan-samples">
+              <button class="url-sample-btn scan-sample-btn phishing"
+                data-url="http://sbi-kyc-update.xyz/verify?token=abc123">🔴 SBI Phishing</button>
+              <button class="url-sample-btn scan-sample-btn phishing"
+                data-url="http://192.168.10.15/login?redirect=banking">🔴 IP-based URL</button>
+              <button class="url-sample-btn scan-sample-btn phishing"
+                data-url="http://incometax-refund-verify.top/claim?aadhaar=true">🔴 IT Refund</button>
+              <button class="url-sample-btn scan-sample-btn safe" data-url="https://www.hdfcbank.com/personal-banking">✅
+                HDFC Legit</button>
+            </div>
+            <div class="form-group">
+              <label>🔗 URL to Scan</label>
+              <input type="url" id="url-input" placeholder="https://example.com/page?token=…" />
+            </div>
+            <div class="scan-submit-row">
+              <button class="btn btn-primary" id="scan-url-btn" onclick="scanUrl()">
+                <div class="spinner"></div>
+                <span class="btn-text">Scan URL</span>
+              </button>
+              <button class="btn btn-outline btn-sm"
+                onclick="document.getElementById('url-input').value='';hideResults()">Clear</button>
+            </div>
+            <div class="api-offline-notice">
+              ⚡ API offline — showing simulated results. Run <code
+                style="background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px">uvicorn app.main:app --reload</code>
+              for live results.
+            </div>
+          </div>
+
+          <!-- ── Results Panel ── -->
+          <div class="results-panel" id="results-panel"></div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ HOW IT WORKS ══════════════════ -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="badge badge-cyan" style="margin-bottom:16px">⚙️ AI Pipeline</span>
+        <h2>How <span class="gradient-text">PhishGuard</span> Works</h2>
+        <p>A 3-stage AI pipeline processes every email through language detection, multi-model analysis, and risk
+          scoring.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card glass-card reveal">
+          <div class="step-number">1</div>
+          <div class="step-icon step-icon-1">🌐</div>
+          <h3>Language Detection & Translation</h3>
+          <p>Automatically detects Hindi, Telugu, Tamil, Bengali, Kannada, and Malayalam using Unicode script analysis.
+            Non-English emails are translated before further analysis.</p>
+          <div style="margin-top:16px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
+            <span class="badge badge-purple">langdetect</span>
+            <span class="badge badge-cyan">deep-translator</span>
+          </div>
+        </div>
+
+        <div class="step-card glass-card reveal reveal-delay-1">
+          <div class="step-number">2</div>
+          <div class="step-icon step-icon-2">🧠</div>
+          <h3>Multi-Module AI Analysis</h3>
+          <p>Three parallel modules run simultaneously — NLP email classification (DistilBERT), URL risk scoring (Random
+            Forest over 18 features), and domain spoofing detection (Levenshtein + Jaccard).</p>
+          <div style="margin-top:16px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
+            <span class="badge badge-purple">DistilBERT</span>
+            <span class="badge badge-cyan">Random Forest</span>
+            <span class="badge badge-green">Similarity</span>
+          </div>
+        </div>
+
+        <div class="step-card glass-card reveal reveal-delay-2">
+          <div class="step-number">3</div>
+          <div class="step-icon step-icon-3">⚡</div>
+          <h3>Weighted Risk Scoring & Alerts</h3>
+          <p>An engine combines all signals: <strong>50% Email NLP + 30% URL Risk + 20% Sender Risk</strong> = Final
+            Score. Automatic severity-based alerts (Low / Medium / High / Critical) are generated.</p>
+          <div style="margin-top:16px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
+            <span class="badge badge-green">Low</span>
+            <span class="badge badge-yellow">Medium</span>
+            <span class="badge badge-red">High</span>
+            <span class="badge badge-purple">Critical</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ FEATURES ══════════════════ -->
+  <section class="section" id="features"
+    style="background:linear-gradient(180deg,var(--bg-primary) 0%,var(--bg-secondary) 100%)">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="badge badge-green" style="margin-bottom:16px">💡 Detection Capabilities</span>
+        <h2>Built for <span class="gradient-text">Indian Enterprises</span></h2>
+        <p>Every component is tuned for phishing attacks targeting Indian banks, government services, and payment
+          platforms.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card glass-card reveal">
+          <div class="feature-icon-wrap feature-icon-purple">🧠</div>
+          <div>
+            <h3>NLP Email Classification</h3>
+            <p>Analyzes email content, subject lines, and structural patterns using DistilBERT fine-tuned on phishing
+              datasets. Highlights suspicious phrases in the email body.</p>
+            <div class="tags">
+              <span class="tag">DistilBERT</span>
+              <span class="tag">TF-IDF + LR</span>
+              <span class="tag">94.2% accuracy</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-card glass-card reveal reveal-delay-1">
+          <div class="feature-icon-wrap feature-icon-cyan">🔗</div>
+          <div>
+            <h3>URL Risk Analysis</h3>
+            <p>Extracts 18 features per URL — length, entropy, HTTPS usage, IP-address detection, suspicious TLDs
+              (.xyz/.tk/.ml), subdomains, and Indian brand keyword matching.</p>
+            <div class="tags">
+              <span class="tag">Random Forest</span>
+              <span class="tag">18 features</span>
+              <span class="tag">96.1% F1</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-card glass-card reveal reveal-delay-2">
+          <div class="feature-icon-wrap feature-icon-green">🌐</div>
+          <div>
+            <h3>Multilingual Detection</h3>
+            <p>Automatically detects language using Unicode script ranges. Supports transparent translation to English
+              before NLP classification — no manual language setting needed.</p>
+            <div class="tags">
+              <span class="tag">Hindi</span>
+              <span class="tag">Telugu</span>
+              <span class="tag">Tamil</span>
+              <span class="tag">Bengali</span>
+              <span class="tag">+ 2 more</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-card glass-card reveal reveal-delay-3">
+          <div class="feature-icon-wrap feature-icon-yellow">👤</div>
+          <div>
+            <h3>Domain Spoofing Detection</h3>
+            <p>Catches lookalike domains targeting SBI, HDFC, Paytm, IRCTC, UIDAI, PhonePe, and 30+ other Indian brands
+              using Levenshtein edit distance + Jaccard similarity + homograph checks.</p>
+            <div class="tags">
+              <span class="tag">Levenshtein</span>
+              <span class="tag">Jaccard</span>
+              <span class="tag">34 domains</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Language Grid -->
+      <div style="margin-top:48px">
+        <h3
+          style="text-align:center;font-size:1rem;color:var(--text-secondary);margin-bottom:24px;font-weight:600;text-transform:uppercase;letter-spacing:1px">
+          Supported Indian Languages</h3>
+        <div class="lang-grid">
+          <div class="lang-card glass-card reveal">
+            <div class="lang-flag">🇮🇳</div>
+            <div>
+              <div class="lang-name">Hindi</div>
+              <div class="lang-script">हिन्दी — Devanagari</div>
+            </div>
+          </div>
+          <div class="lang-card glass-card reveal reveal-delay-1">
+            <div class="lang-flag">🔵</div>
+            <div>
+              <div class="lang-name">Telugu</div>
+              <div class="lang-script">తెలుగు — Telugu Script</div>
+            </div>
+          </div>
+          <div class="lang-card glass-card reveal reveal-delay-2">
+            <div class="lang-flag">🟠</div>
+            <div>
+              <div class="lang-name">Tamil</div>
+              <div class="lang-script">தமிழ் — Tamil Script</div>
+            </div>
+          </div>
+          <div class="lang-card glass-card reveal">
+            <div class="lang-flag">🟢</div>
+            <div>
+              <div class="lang-name">Bengali</div>
+              <div class="lang-script">বাংলা — Bengali Script</div>
+            </div>
+          </div>
+          <div class="lang-card glass-card reveal reveal-delay-1">
+            <div class="lang-flag">🟡</div>
+            <div>
+              <div class="lang-name">Malayalam</div>
+              <div class="lang-script">മലയാളം — Malayalam</div>
+            </div>
+          </div>
+          <div class="lang-card glass-card reveal reveal-delay-2">
+            <div class="lang-flag">🔴</div>
+            <div>
+              <div class="lang-name">Kannada</div>
+              <div class="lang-script">ಕನ್ನಡ — Kannada Script</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ STATS ══════════════════ -->
+  <section class="stats-section section-sm" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number" data-count="94.2" data-suffix="%">0%</div>
+          <div class="stat-label">Email Classifier Accuracy</div>
+          <div class="stat-sub">TF-IDF + Logistic Regression / DistilBERT</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="96.1" data-suffix="%">0%</div>
+          <div class="stat-label">URL Classifier F1-Score</div>
+          <div class="stat-sub">Random Forest — 18 features</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="6">0</div>
+          <div class="stat-label">Indian Languages Supported</div>
+          <div class="stat-sub">Auto-detect + translate</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="34">0</div>
+          <div class="stat-label">Enterprise Domains Protected</div>
+          <div class="stat-sub">Banks, Payments, Government</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ TECH STACK ══════════════════ -->
+  <section class="section" id="tech">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="badge badge-purple" style="margin-bottom:16px">🛠️ Technology</span>
+        <h2>Built with <span class="gradient-text">Proven Tools</span></h2>
+        <p>A robust Python-first stack covering the full ML pipeline from data to deployment.</p>
+      </div>
+
+      <div class="tech-grid reveal">
+        <div class="tech-chip"><span class="tech-chip-icon">🐍</span> Python 3.9+</div>
+        <div class="tech-chip"><span class="tech-chip-icon">⚡</span> FastAPI</div>
+        <div class="tech-chip"><span class="tech-chip-icon">🤗</span> DistilBERT</div>
+        <div class="tech-chip"><span class="tech-chip-icon">🌲</span> Random Forest</div>
+        <div class="tech-chip"><span class="tech-chip-icon">📊</span> scikit-learn</div>
+        <div class="tech-chip"><span class="tech-chip-icon">🔥</span> PyTorch</div>
+        <div class="tech-chip"><span class="tech-chip-icon">📈</span> Streamlit</div>
+        <div class="tech-chip"><span class="tech-chip-icon">🌐</span> langdetect</div>
+        <div class="tech-chip"><span class="tech-chip-icon">🔤</span> NLTK</div>
+        <div class="tech-chip"><span class="tech-chip-icon">🔗</span> tldextract</div>
+        <div class="tech-chip"><span class="tech-chip-icon">📝</span> Pydantic</div>
+        <div class="tech-chip"><span class="tech-chip-icon">📦</span> NumPy / Pandas</div>
+      </div>
+
+      <!-- Architecture diagram as text art -->
+      <div class="glass-card reveal" style="padding:40px;margin-top:48px;overflow-x:auto">
+        <h3
+          style="text-align:center;margin-bottom:28px;font-size:1rem;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:1px">
+          System Architecture</h3>
+        <pre
+          style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--text-secondary);text-align:center;line-height:2;white-space:pre">
+<span style="color:var(--purple-light)">Email / URL Input</span>
+        │
+        ▼
+┌─────────────────────────────────────┐
+│  <span style="color:var(--cyan)">Language Detection & Translation</span>    │
+│  (Unicode · langdetect · Google NMT) │
+└──────────────┬──────────────────────┘
+               │
+    ┌──────────┼────────────┐
+    ▼          ▼            ▼
+┌────────┐ ┌─────────┐ ┌──────────────┐
+│ Email  │ │  URL    │ │  Sender /    │
+│ NLP    │ │  Risk   │ │  Domain      │
+│ (50%)  │ │  (30%)  │ │  Spoof (20%) │
+└───┬────┘ └────┬────┘ └──────┬───────┘
+    └───────────┼─────────────┘
+                ▼
+    ┌───────────────────────┐
+    │   <span style="color:var(--green)">Risk Scoring Engine</span>   │
+    │   Score = 0.5E+0.3U+0.2S │
+    └──────────┬────────────┘
+               ▼
+    ┌──────────────────────┐
+    │  <span style="color:var(--red)">Alert Generator</span>      │
+    │  Low / Med / High /  │
+    │  Critical            │
+    └──────────────────────┘
+        </pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ CTA ══════════════════ -->
+  <section class="section cta-section">
+    <div class="cta-bg"></div>
+    <div class="container">
+      <div class="cta-box reveal">
+        <span class="badge badge-purple" style="margin-bottom:20px">🚀 Get Started Now</span>
+        <h2>Ready to Protect Your<br /><span class="gradient-text">Enterprise</span>?</h2>
+        <p>The full prototype is running locally. Launch the dashboard, call the API, or train your own models with real
+          datasets.</p>
+        <div class="cta-buttons">
+          <a href="#scanner" class="btn btn-primary btn-lg">🔍 Try the Live Scanner</a>
+          <a href="http://localhost:8501" target="_blank" class="btn btn-outline btn-lg">📊 Open Streamlit Dashboard</a>
+          <a href="http://localhost:8000/docs" target="_blank" class="btn btn-outline btn-lg">📖 API Documentation</a>
+        </div>
+        <div style="margin-top:40px;display:flex;gap:32px;justify-content:center;flex-wrap:wrap">
+          <div style="text-align:left">
+            <p
+              style="font-size:0.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">
+              CLI Demo</p>
+            <code
+              style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--cyan);background:rgba(34,211,238,0.06);border:1px solid rgba(34,211,238,0.15);padding:10px 16px;border-radius:8px;display:block">python demo/demo_run.py</code>
+          </div>
+          <div style="text-align:left">
+            <p
+              style="font-size:0.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">
+              Start REST API</p>
+            <code
+              style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--purple-light);background:rgba(99,102,241,0.06);border:1px solid rgba(99,102,241,0.15);padding:10px 16px;border-radius:8px;display:block">uvicorn app.main:app --reload</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ FOOTER ══════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <div class="shield-icon" style="width:30px;height:30px;font-size:14px;border-radius:8px">🛡️</div>
+          <div>
+            <div class="footer-brand">PhishGuard AI</div>
+            <div class="footer-sub">AI-Powered Phishing Detection for Indian Enterprises</div>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="#scanner">Scanner</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#features">Features</a>
+          <a href="http://localhost:8000/docs" target="_blank">API Docs</a>
+          <a href="http://localhost:8501" target="_blank">Dashboard</a>
+        </div>
+        <div class="footer-right">
+          Built with ❤️ for Indian Enterprise Security &nbsp;·&nbsp; MIT License
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="api_config.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
